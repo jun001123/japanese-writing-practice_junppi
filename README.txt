@@ -6,3 +6,6 @@ Data attribution: https://github.com/jkindrix/japanese-language-data (CC BY-SA 4
 Validation: JS syntax checked only; external imports and iPad device behavior not verified in this environment. The 22 original characters remain available if imports fail. For data import troubleshooting, ensure an active internet connection and use retry buttons.
 
 Korean dictionary: libhangul https://github.com/libhangul/libhangul/blob/main/data/hanja/hanja.txt (source file has its own license header; downloaded directly at runtime). Korean hanja readings and comments are reference meanings, not Japanese contextual translations. Manual Japanese word glosses are included; unmatched entries remain labeled untranslated. Korean example translations are not included. Runtime dictionary coverage is displayed and has not been verified here.
+
+
+Version 2.2: 고정형 10자 카드, 부분 갱신 페이지 이동, 구성 요소 선택, 필기 패널 고정, 펜 모드. 기존 저장 키 유지.
