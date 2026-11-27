@@ -1,4 +1,4 @@
-const CACHE='kanji-v2.2';
+const CACHE='kanji-v3.0';
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(['./','./index.html','./manifest.webmanifest'])));self.skipWaiting()});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE&&k.startsWith('kanji-')).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;e.respondWith((async()=>{try{const r=await fetch(e.request);if(r.ok){const c=await caches.open(CACHE);await c.put(e.request,r.clone()).catch(()=>{});}return r}catch{const r=await caches.match(e.request);return r||(e.request.mode==='navigate'?await caches.match('./index.html'):null)||Response.error()}})())});
