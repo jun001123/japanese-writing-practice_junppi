@@ -25,3 +25,5 @@ Version 3.0.1 — 예문 데이터 확충
 - 배포 파일 4개를 기존 저장소 루트에 덮어쓰기. 실제 iPad Safari 테스트 필요.
 
 V3.0.1 validation: 1,000 unique Japanese sentences and all readings/translations present; JS syntax and Chromium in-memory interaction tests passed (16 random pools, difficulty, writing, scoring, mock record storage, favorites, viewport, random navigation). External dictionary data, real persistent browser storage, service-worker deployment and iPad Pencil not verified in this environment.
+
+V3.0.2: 획순 번호, 한 획씩 이동, 자동 재생, 전체 보기. 랜덤 단어/필사에서도 접근 가능, 시험에서는 숨김. 기존 저장 키 유지. stroke-data.json: KanjiVG by Ulrich Apel, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/), release r20250816, https://github.com/KanjiVG/kanjivg. Derived from supplied Kotoba Lab generated data, removed component trees and retained rounded SVG paths; distributed under CC BY-SA 3.0. 6392 entries, all 2136 graded characters in supplied Kotoba Lab dictionary covered. Official Joyo list not independently compared. Missing characters use online SVG fallback. Upload all five files.
