@@ -29,3 +29,62 @@ V3.0.1 validation: 1,000 unique Japanese sentences and all readings/translations
 V3.0.2: 획순 번호, 한 획씩 이동, 자동 재생, 전체 보기. 랜덤 단어/필사에서도 접근 가능, 시험에서는 숨김. 기존 저장 키 유지. stroke-data.json: KanjiVG by Ulrich Apel, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/), release r20250816, https://github.com/KanjiVG/kanjivg. Derived from supplied Kotoba Lab generated data, removed component trees and retained rounded SVG paths; distributed under CC BY-SA 3.0. 6392 entries, all 2136 graded characters in supplied Kotoba Lab dictionary covered. Official Joyo list not independently compared. Missing characters use online SVG fallback. Upload all five files.
 
 3.0.3: 필기 칸 내 획순 가이드 추가. 실제 KanjiVG 중심선 위 원형 번호, 시험 제외.
+
+
+v3.0.4: double-tap zoom prevention via touch-action: manipulation; pinch zoom retained. Korean vocabulary embedded: 766 reading entries. New manually curated entries and prior Korean translations; some readings reused from Kotoba Lab jlpt-vocab.json. Derived subset attribution and license follow.
+# Data attribution
+
+`kanjidic.json` and `jlpt-vocab.json` are derived from the **Kanjium** database
+by Uros Ozvatic, licensed under
+[**CC BY-SA 4.0**](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+Only the `kanjidict`, `edict`, and `jukugo` tables were used (kanji readings/
+meanings/stroke counts, and word readings/meanings/JLPT levels); everything
+else in the original database (pitch accent, stroke-order images, radical
+data, etc.) was not used.
+
+Per the Kanjium license terms, the required acknowledgement:
+
+> The pitch accent notation, verb particle data, phonetics, homonyms and other
+> additions or modifications to EDICT, KANJIDIC or KRADFILE were provided by
+> Uros Ozvatic through his free database.
+
+The underlying dictionaries are the property of the **Electronic Dictionary
+Research and Development Group (EDRDG)**, led by James William Breen:
+[EDICT](http://www.csse.monash.edu.au/~jwb/edict.html) /
+[KANJIDIC](http://www.csse.monash.edu.au/~jwb/kanjidic.html), used under the
+[EDRDG license](http://www.edrdg.org/edrdg/licence.html). JLPT level data for
+words comes from [Jonathan Waller](http://www.tanos.co.uk/).
+
+As CC BY-SA 4.0 material, this derived data (and any further redistribution of
+`kanjidic.json` / `jlpt-vocab.json`) remains under the same license.
+
+## KanjiVG
+
+`kanjivg.json` and `kanji-families.json` are extracted from **KanjiVG** by
+Ulrich Apel, release **r20250816**, and are licensed separately under
+[Creative Commons Attribution-ShareAlike 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+The source project and its full license are available from the
+[KanjiVG repository](https://github.com/KanjiVG/kanjivg).
+
+Kotoba Lab extracts the ordered SVG stroke paths, nested `kvg:element`
+component hierarchy, and `kvg:radical` markers. Coordinates are rounded to one
+decimal place. The family index stores canonical radicals and the direct
+labelled components shown by the first decomposition step. Both compact derived
+artifacts therefore remain under CC BY-SA 3.0; the rest of the dictionary data
+described above remains under CC BY-SA 4.0.
+
+## What was changed
+
+- Extracted only: kanji → `{jlpt, strokes, on, kun, meaning}`; word → `{reading,
+  meaning, jlpt}`.
+- Meanings were cleaned (stripped part-of-speech tags and sense numbers,
+  deduplicated, capped to a few senses) for concise display.
+- `edict` (base/okurigana forms — verbs, adjectives, single-kanji readings) and
+  `jukugo` (multi-kanji compounds) were merged into one word list, deduplicated
+  by (surface, reading); `jukugo`'s one-row-per-component-kanji duplication was
+  collapsed to one row per word.
+- Katakana on-readings were converted to hiragana for consistent furigana
+  rendering.
+
+
+v3.0.5: 관련 단어 확충. 한국어 번역 단어 2383개 (표기 기준), 독음별 2384항목. Supplied Kotoba Lab JLPT-graded list (2136) covered 2136/2136. This is not an independent verification of the official Joyo list; runtime status counts coverage of the actual loaded Joyo data. New Korean glosses manually translated from Kanjium-derived vocabulary in the supplied Kotoba Lab package; additional manually written vocabulary. Same CC BY-SA 4.0 attribution above applies to derived vocabulary. Some rare characters use rare words or standalone readings. No professional dictionary proofreading. Related list prioritizes current track and adds explicitly marked alternate-track Korean entries when fewer than 5; capped at 20. Existing storage keys unchanged.
